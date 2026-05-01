@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<title>KATTO AUKI — Nina · Nita · Esko · Mai 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/magazine.css">
+<style>
+/* ── Page-level overrides ── */
+.page--sable { background: var(--sable) !important; }
+.page--dark  { background: #000 !important; }
+
+/* Cover */
+.cover-content {
+  position: relative; z-index: 3;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding: 18mm 20mm 22mm;
+}
+.masthead h1 {
+  font-family: var(--font-display);
+  font-size: 72pt; font-weight: 900;
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: 0.08em; line-height: 0.86;
+  color: #fff; text-transform: uppercase;
+  text-shadow: 0 1px 20px rgba(0,0,0,0.20);
+  text-align: center;
+}
+.masthead-sub {
+  font-family: var(--font-sans);
+  font-size: 7.5pt; font-weight: 500;
+  letter-spacing: 0.30em; text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+  text-shadow: 0 1px 10px rgba(0,0,0,0.40);
+  margin-top: 8px;
+}
+.cover-bottom { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-left { text-align: left; }
+.cover-left .names {
+  font-family: var(--font-sans); font-size: 8pt; font-weight: 600;
+  letter-spacing: 0.28em; text-transform: uppercase;
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+  margin-bottom: 6px;
+}
+.cover-left .headline { font-family: var(--font-display); font-weight: 400; color: #fff; line-height: 1.02; text-shadow: 0 1px 12px rgba(0,0,0,0.20); }
+.cover-left .headline .l1 { font-size: 36pt; display: block; }
+.cover-left .headline .l2 { font-size: 28pt; font-style: italic; display: block; }
+.cover-left .headline .l3 { font-family: var(--font-sans); font-size: 9pt; font-weight: 400; letter-spacing: 0.08em; display: block; margin-top: 5px; color: rgba(255,255,255,0.92); text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+.cover-right { text-align: right; }
+.cover-right .date { font-family: var(--font-display); font-size: 14pt; font-style: italic; color: rgba(255,255,255,0.90); text-shadow: 0 1px 8px rgba(0,0,0,0.15); }
+.cover-right .route { font-family: var(--font-sans); font-size: 6.5pt; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.68); text-shadow: 0 1px 6px rgba(0,0,0,0.35); margin-top: 6px; }
+
+/* Hero pages with text overlay */
+.hero-text-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 30mm 20mm 22mm;
+  background: linear-gradient(transparent 0%, rgba(0,0,0,0.60) 100%);
+  color: white; z-index: 3;
+}
+
+/* Image band (top portion of page) */
+.img-band { width: 100%; height: 42%; overflow: hidden; }
+.img-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Two-column text */
+.two-col { column-count: 2; column-gap: 8mm; }
+
+/* Sidebar image (small, inline) */
+.sidebar-img { max-width: 100%; display: block; margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     S1 — KANSI (hyväksytty versio s1-cover.html:stä)
+     ═══════════════════════════════════════════ -->
+<div class="page page--dark">
+  <img class="hero-full" src="images/cover-eze-garden.jpg" alt="Jardin Exotique d'Èze" style="object-position: 50% 25%;">
+  <div class="grad-top" style="height:38%; background: linear-gradient(to bottom, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.08) 55%, transparent 100%);"></div>
+  <div class="grad-bottom" style="height:35%; background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 50%, transparent 100%);"></div>
+  <div style="position: relative; z-index: 3; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 6mm 18mm 18mm;">
+    <!-- Yläpalkki: issue-tiedot -->
+    <div style="width: 100%; display: flex; justify-content: space-between; font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.90); text-shadow: 0 1px 10px rgba(0,0,0,0.40); margin-bottom: 4mm;">
+      <span>Spring / Summer 2026</span>
+      <span>Escape Edition</span>
+    </div>
+    <!-- Masthead — yhdellä rivillä, ISO -->
+    <div style="text-align: center; margin-bottom: 1mm; margin-top: 2mm;">
+      <h1 style="font-family: var(--font-display); font-size: 72pt; font-weight: 900; font-variation-settings: 'opsz' 96; letter-spacing: 0.02em; line-height: 1; color: #fff; text-transform: uppercase; text-shadow: 0 2px 24px rgba(0,0,0,0.25); margin-top: 2mm; white-space: nowrap;">KATTO AUKI</h1>
+      <div style="font-family: var(--font-sans); font-size: 8pt; font-weight: 500; letter-spacing: 0.30em; text-transform: uppercase; color: rgba(255,255,255,0.88); margin-top: 6px; text-shadow: 0 1px 10px rgba(0,0,0,0.40);">Travel &amp; Road Trip Guide</div>
+    </div>
+
+    <!-- Vasen: coverline-teaserit — tasassa alaosan Nina/Nizzasta kanssa -->
+    <div style="position: absolute; left: 18mm; top: 24%; text-align: left; text-shadow: 0 1px 10px rgba(0,0,0,0.45);">
+      <div style="margin-bottom: 14px;">
+        <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.70);">Hollywoodista palatsiin</div>
+        <div style="font-family: var(--font-display); font-size: 14pt; font-weight: 400; color: #fff; line-height: 1.3; margin-top: 3px;">Prinsessa Grace Kellyn<br>traaginen elämä Rivieralla</div>
+      </div>
+      <div>
+        <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.70);">Menton</div>
+        <div style="font-family: var(--font-display); font-size: 14pt; font-weight: 400; color: #fff; line-height: 1.3; margin-top: 3px;">Miksi kaikki pysähtyvät<br>sitruunakaupungissa</div>
+      </div>
+      <div style="margin-top: 16px;">
+        <div style="font-family: var(--font-display); font-size: 16pt; font-weight: 900; color: #fff; line-height: 1.2;">Kova vai pehmeä?</div>
+        <div style="font-family: var(--font-display); font-size: 12pt; font-weight: 400; color: rgba(255,255,255,0.85); line-height: 1.3; margin-top: 3px;">Näin valitset oikean<br>kenialaisen</div>
+      </div>
+    </div>
+
+    <!-- Oikea: ISO feature-otsikko, laatikkomainen asettelu -->
+    <div style="position: absolute; right: 14mm; top: 24%; text-align: right; text-shadow: 0 2px 16px rgba(0,0,0,0.40); width: 38%;">
+      <div style="font-family: var(--font-display); font-size: 26pt; font-weight: 400; font-style: italic; color: #fff; line-height: 1.18;">Riviera, jonka<br>kaikki tuntevat</div>
+      <div style="font-family: var(--font-display); font-size: 18pt; font-weight: 400; font-style: italic; color: rgba(255,255,255,0.75); line-height: 1.2; margin-top: 4px;">— mutta vain<br>harva kokee</div>
+    </div>
+
+    <div style="flex: 1;"></div>
+    <div style="width: 100%; display: flex; justify-content: space-between; align-items: flex-end;">
+      <div style="text-align: left;">
+        <div style="font-family: var(--font-sans); font-size: 8pt; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.95); text-shadow: 0 1px 10px rgba(0,0,0,0.45); margin-bottom: 6px;">Nina &middot; Nita &middot; Esko</div>
+        <div style="font-family: var(--font-display); font-weight: 400; color: #fff; line-height: 1.02; text-shadow: 0 1px 12px rgba(0,0,0,0.20);">
+          <span style="font-size: 36pt; display: block;">Nizzasta</span>
+          <span style="font-size: 28pt; font-style: italic; display: block;">Saint-Tropeziin</span>
+          <span style="font-family: var(--font-sans); font-size: 9pt; font-weight: 400; letter-spacing: 0.08em; display: block; margin-top: 5px; color: rgba(255,255,255,0.92); text-shadow: 0 1px 8px rgba(0,0,0,0.35);">ja kaikkea siltä väliltä</span>
+        </div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-family: var(--font-display); font-size: 14pt; font-style: italic; color: rgba(255,255,255,0.90); text-shadow: 0 1px 8px rgba(0,0,0,0.15);">Mai 2026</div>
+        <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.90); text-shadow: 0 1px 10px rgba(0,0,0,0.40); margin-top: 6px;">Nizza &middot; Monaco &middot; Sanremo<br>Cannes &middot; Saint-Tropez</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S2 — KARTTA
+     ═══════════════════════════════════════════ -->
+<div class="page" style="background: #ECE3CD !important; padding: 18mm 14mm 10mm; display: flex; flex-direction: column; height: 297mm;">
+  <div style="text-align: center; margin-bottom: 3mm;">
+    <div class="eyebrow" style="margin-bottom: 2px; color: #8a7e6a;">— reitti —</div>
+    <div style="font-family: var(--font-display); font-size: 24pt; font-weight: 400; font-style: italic; color: var(--ink); margin-top: 3px;">Quatre jours, deux corniches</div>
+    <div style="font-family: var(--font-display); font-size: 9pt; font-style: italic; color: var(--ink); margin-top: 3px;">Neljä päivää, kaksi rantaviivaa</div>
+  </div>
+  <div style="display: flex; align-items: center; justify-content: center; margin: 3mm -14mm;">
+    <img src="images/map-reference.jpg" alt="Reittikartta" style="width: 100%; display: block;">
+  </div>
+  <div style="margin-top: 3mm; display: flex; gap: 10mm; justify-content: center; padding-bottom: 3mm; border-bottom: 0.5px solid var(--line); font-family: var(--font-sans); font-size: 6.5pt; color: var(--ink);">
+    <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 14px; border-top: 2px dashed #C9BFA6;"></div><span><strong style="color: #C9BFA6; letter-spacing: 0.10em; margin-right: 2px;">KE</strong> Nizza → Cagnes</span></div>
+    <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 14px; border-top: 2px dashed #B2402A;"></div><span><strong style="color: #B2402A; letter-spacing: 0.10em; margin-right: 2px;">TO</strong> Grande Corniche → Monaco → Sanremo</span></div>
+    <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 14px; height: 2px; background: #1E3A5C;"></div><span><strong style="color: #1E3A5C; letter-spacing: 0.10em; margin-right: 2px;">PE</strong> Cannes → Corniche d'Or → Saint-Tropez</span></div>
+  </div>
+  <div style="margin-top: 3mm; flex: 1; display: flex; flex-direction: column; justify-content: center;">
+    <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.20em; text-transform: uppercase; color: var(--rouge); margin-bottom: 5px;">Google Maps -reitit</div>
+    <div style="display: flex; flex-direction: column; gap: 4mm; font-family: var(--font-body); font-size: 7.5pt; font-variation-settings: 'opsz' 9; line-height: 1.6; color: #777;">
+      <div><strong style="font-family: var(--font-sans); font-weight: 700; color: #C9BFA6; font-size: 7pt; letter-spacing: 0.08em;">KE</strong>&ensp;Nice Côte d'Azur Airport → La Merenda → Polygone Riviera, Cagnes-sur-Mer → Le Bistrot d'Antoine</div>
+      <div><strong style="font-family: var(--font-sans); font-weight: 700; color: #B2402A; font-size: 7pt; letter-spacing: 0.08em;">TO</strong>&ensp;Nice → Col d'Èze → La Turbie → Casino de Monte-Carlo → Condamine, Monaco → Urbicia Vivas, Sanremo → Nice</div>
+      <div><strong style="font-family: var(--font-sans); font-weight: 700; color: #1E3A5C; font-size: 7pt; letter-spacing: 0.08em;">PE</strong>&ensp;Nice → Le Suquet, Cannes → Aux Bons Enfants → Esquillon → Dramont → Saint-Tropez → Le Tigrr → Nice</div>
+    </div>
+  </div>
+  <!-- Matkan tiivistelmä -->
+  <div style="margin-top: auto; text-align: center; padding: 0 20mm;">
+    <div style="border-top: 0.5px solid var(--line); padding-top: 5mm; margin-bottom: 5mm;">
+      <div style="font-family: var(--font-body); font-size: 9pt; font-variation-settings: 'opsz' 11; font-style: italic; color: var(--ink); line-height: 1.7; max-width: 38em; margin: 0 auto;">
+        Neljä päivää, kolme kaverusta, kaksi rantaviivaa ja yksi avoauto.<br>
+        Nizza tukikohtana joka yö, koska parhaat road tripit<br>
+        ovat sellaisia joista pääsee illalla omaan sänkyyn.
+      </div>
+    </div>
+    <div style="font-family: var(--font-sans); font-size: 5.5pt; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rouge); margin-bottom: 4mm;">— la distribution —</div>
+    <div style="font-family: var(--font-display); font-size: 11pt; font-style: italic; color: var(--ink);">
+      Esko<span style="font-family: var(--font-sans); font-size: 6pt; font-style: normal; color: #aaa; margin: 0 3px;">·</span><span style="color: var(--rouge);">le pilote</span>
+      <span style="color: var(--line); margin: 0 8px;">—</span>
+      Nita<span style="font-family: var(--font-sans); font-size: 6pt; font-style: normal; color: #aaa; margin: 0 3px;">·</span><span style="color: var(--rouge);">la navigatrice</span>
+      <span style="color: var(--line); margin: 0 8px;">—</span>
+      Nina<span style="font-family: var(--font-sans); font-size: 6pt; font-style: normal; color: #aaa; margin: 0 3px;">·</span><span style="color: var(--rouge);">la DJ</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S3 — INTRO + LA DISTRIBUTION
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="content">
+    <div class="eyebrow" style="margin-bottom: 20px;">— KATTO AUKI · MAI 2026 —</div>
+    <div class="body" style="max-width: 36em;">
+      <p class="drop-cap">Toukokuun toisella viikolla Riviera ottaa syvän henkäyksen ennen kuin Cannes täyttyy elokuvajuhlista ja koko rannikko muuttuu valokuvaamoksi. Kaksitoista päivää ennen punaista mattoa on parasta aikaa olla täällä: Vieux Nice'in kahviloissa istuvat vielä paikalliset, Saint-Tropezin sataman terasseilla on tilaa, ja Esterelin punaiset kalliot hehkuvat ilta-auringossa lähes epätodellisen värisinä.</p>
+      <p>Keskiviikkona laskeudutaan Nizzaan, jätetään laukut hotellille ja jatketaan iltapäiväksi Cagnes-sur-Merin Polygonelle — Primark, Zara, Mango, Sephora ja kaikki mitä loppuviikon Riviera-päiviin vielä tarvitsee.</p>
+      <p>Torstaina ajetaan Grande Cornichea pitkin, Rivieran kolmesta rantatiestä korkeinta, Monacoon ja Monte Carloon ennen kuin tie jatkuu Italian puolelle Sanremon vanhaankaupunkiin. Perjantaina ajetaan Cannesin kautta Esterelin rannikkotietä pitkin Saint-Tropeziin. Se on matkan pisin ajopäivä, mutta myös kaunein.</p>
+      <p>Lauantaina Nizza vielä kerran, hitaasti — aamiainen auringossa, kävely Promenadella ja viimeiset tunnit kaupungissa ennen lähtöä.</p>
+    </div>
+    <div style="flex: 1;"></div>
+
+    <!-- Kuvakaistale: ensimmäinen vilkaus Rivieraan -->
+    <div style="margin: 0 -20mm 5mm -15mm; height: 200px; overflow: hidden;">
+      <img src="images/s3-mini1.jpg" alt="Mini Cooper Cabriolet" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%;">
+    </div>
+
+    <!-- Päivärakenne — sisällysluettelo-tyylinen -->
+    <div style="border-top: 0.5px solid var(--line); padding-top: 5mm;">
+      <div class="eyebrow" style="margin-bottom: 10px;">— Les quatre jours —</div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; align-items: flex-start;">
+          <div style="font-family: var(--font-display); font-size: 24pt; color: var(--bleu); line-height: 1; width: 44px; flex-shrink: 0;">I</div>
+          <div style="margin-left: 12px;">
+            <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.12em; color: var(--rouge);">MERCREDI</div>
+            <div style="font-family: var(--font-body); font-size: 8pt; font-variation-settings: 'opsz' 9; color: #777;">Nizza → Vieux Nice → La Merenda → Polygone Riviera</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-start;">
+          <div style="font-family: var(--font-display); font-size: 24pt; color: var(--bleu); line-height: 1; width: 44px; flex-shrink: 0;">II</div>
+          <div style="margin-left: 12px;">
+            <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.12em; color: var(--rouge);">JEUDI</div>
+            <div style="font-family: var(--font-body); font-size: 8pt; font-variation-settings: 'opsz' 9; color: #777;">Grande Corniche → Monaco → Sanremo</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-start;">
+          <div style="font-family: var(--font-display); font-size: 24pt; color: var(--bleu); line-height: 1; width: 44px; flex-shrink: 0;">III</div>
+          <div style="margin-left: 12px;">
+            <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.12em; color: var(--rouge);">VENDREDI</div>
+            <div style="font-family: var(--font-body); font-size: 8pt; font-variation-settings: 'opsz' 9; color: #777;">Cannes → Corniche d'Or → Saint-Tropez</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-start;">
+          <div style="font-family: var(--font-display); font-size: 24pt; color: var(--bleu); line-height: 1; width: 44px; flex-shrink: 0;">IV</div>
+          <div style="margin-left: 12px;">
+            <div style="font-family: var(--font-sans); font-size: 7pt; font-weight: 600; letter-spacing: 0.12em; color: var(--rouge);">SAMEDI</div>
+            <div style="font-family: var(--font-body); font-size: 8pt; font-variation-settings: 'opsz' 9; color: #777;">Nizza, lentement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="folio folio-r">3</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S4 — PÄIVÄ I HERO
+     ═══════════════════════════════════════════ -->
+<div class="page page--dark">
+  <img class="hero-full" src="images/s4-vieux-nice.jpg" alt="Vieux Nice" style="object-position: 50% 40%;">
+  <div style="position: absolute; bottom: 14mm; left: 20mm; z-index: 3;">
+    <div class="caption">Vieux Nice — Nice</div>
+  </div>
+  <div class="folio folio-r" style="color: rgba(255,255,255,0.4);">4</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S5 — PÄIVÄ I TEKSTI (L'arrivée) — asymmetrinen layout
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div style="padding: 22mm 20mm 18mm; height: 100%; display: flex; flex-direction: column;">
+
+    <div class="eyebrow">— mercredi · jour I —</div>
+    <h2 class="t-section" style="margin: 6px 0;">L'arrivée</h2>
+    <div class="deck" style="margin-bottom: 12px; max-width: 28em;">Promenade des Anglais'n siniset tuolit, Vieux Nicen kapeat kujat ja iltapäivä, jolla on yksi selvä tehtävä: shopittelu.</div>
+    <div class="rule-r" style="margin-bottom: 14px;"></div>
+
+    <!-- Asymmetrinen: teksti vasemmalla, kuva oikealla -->
+    <div style="display: flex; gap: 14px; flex: 1;">
+      <div style="flex: 3;">
+        <div class="body" style="font-size: 9pt; line-height: 1.75;">
+          <p class="drop-cap">Lentokentältä keskustaan menee neljätoista minuuttia, mutta tunnelma ehtii vaihtua kokonaan. Majoitus on Promenade des Anglais'lla, siinä kohdassa kaupunkia jossa meri on aina näkökentässä ja palmut näyttävät siltä kuin ne olisivat olleet siinä aina. Rantapromenadin siniset tuolit katsovat merelle samassa rivissä kuin ovat katsoneet vuosikymmeniä, ja niistä on tullut lähes yhtä tunnettu symboli kuin itse Promenade des Anglais'sta. Laukut jätetään hotellille, ikkuna avataan hetkeksi merelle ja vasta sitten lähdetään kohti Vieux Niceä.</p>
+          <p>Kapeat kujat kaartuvat vanhojen talojen välissä, ja okran, terrakotan ja haalistuneen persikan sävyiset julkisivut hehkuvat iltapäivän valossa. Cours Saleyan markkinoilla tomaatit, mansikat ja kukat on aseteltu riveihin, jotka näyttävät melkein liian kauniilta ollakseen arkipäivää. Lounaalle La Merendaan. Ovelle pitää koputtaa ja kysyä, löytyisikö pöytää. Ei puhelinta, ei kortteja, vain muutama pöytä, paperiliinat ja lista ruokia, joita tänne tullaan syömään yhä uudelleen: pissaladière, panisserit ja courgette-kukkabeignetit. Käteinen mukaan.</p>
+          <p>Iltapäivä on varattu Polygonelle, ostoskasseille ja niille löydöille, joita ei ollut tarkoitus ostaa mutta joita ilman ei enää halua lähteä takaisin hotellille.</p>
+        </div>
+      </div>
+      <!-- Siniset tuolit — pystysuuntainen sivupalkki, kapeampi -->
+      <div style="flex: 1.5; overflow: hidden;">
+        <img src="images/promenade-blue-chairs.jpg" alt="Promenade des Anglais" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;">
+      </div>
+    </div>
+
+    <div style="flex: 1;"></div>
+
+    <!-- Pull quote ruokakuvan yläpuolella -->
+    <div class="pull-quote-sm" style="max-width: 30em; margin-bottom: 14px;">La Merendalla ei ole puhelinta, ei luottokorttia, ei varausjärjestelmää. Koputtakaa ovelle.</div>
+
+    <!-- Ruokakuva + calloutit -->
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1; overflow: hidden;">
+        <img src="images/s5-nicoise.jpg" alt="Niçoise" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;">
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+        <div class="callout" style="flex: 1; padding-top: 22px;">
+          <div class="callout-title">La Merenda</div>
+          <div class="callout-body">4 Rue Raoul Bosio, 06300 Nice<br>Ei puhelinta · Cash only · €€<br>Maps: <em>La Merenda, Nice</em></div>
+        </div>
+        <div class="callout" style="flex: 1;">
+          <div class="callout-title">Le Bistrot d'Antoine</div>
+          <div class="callout-body">27 Rue de la Préfecture, 06300 Nice<br>+33 4 93 85 29 57 · €€<br>Maps: <em>Le Bistrot d'Antoine, Nice</em></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="folio folio-r">5</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S6 — POLYGONE
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="img-band">
+    <img src="images/s6-polygone.jpg" alt="Polygone Riviera" style="object-position: 50% 60%;">
+  </div>
+  <div style="padding: 16mm 20mm 18mm; flex: 1; display: flex; flex-direction: column;">
+    <div class="eyebrow">— mercredi · l'après-midi —</div>
+    <h2 class="t-section" style="margin: 6px 0 12px;">Polygone</h2>
+    <div class="rule-r" style="margin-bottom: 18px;"></div>
+
+    <div class="body" style="max-width: 34em; line-height: 1.75; hyphens: none; -webkit-hyphens: none;">
+      <p style="margin-bottom: 1.2em;">Cagnes-sur-Mer on neljätoista minuuttia junalla Gare de Nice-Villeltä. Junat kulkevat jatkuvasti ja lippu maksaa alle kolme euroa.</p>
+      <p style="margin-bottom: 1.2em;">Polygone Riviera on kymmenen minuutin kävelyn päässä asemalta. Se ei yritä olla mitään muuta kuin se on: iso ulkoilmakauppakeskus jossa on Primark, Zara, H&M, Sephora, Mango ja Bershka — kaikki ne ketjut, joita Vieux Nicen pikkuliikkeistä ei löydy, ja jotka oikeasti tarvitsee kun<br>haluaa ostaa kymmenen vaatekappaletta yhden hinnalla.</p>
+      <p>Käytävät ovat aurinkoisia ja palmut huojuvat hitaasti tuulessa. Tämä on iltapäivä joka annetaan itselleen ilman pahoittelua.</p>
+    </div>
+
+    <div style="flex: 1;"></div>
+  </div>
+  <div style="padding: 0 20mm 12mm; position: absolute; bottom: 0; left: 0; right: 0;">
+    <div class="callout" style="max-width: 30em;">
+      <div class="callout-title">Polygone Riviera</div>
+      <div class="callout-body">117 Av. des Alpes, 06800 Cagnes-sur-Mer<br>Juna Gare de Niceltä ~14 min, ~3 € · Ma–la 10–20<br>Primark · Zara · H&M · Sephora · Mango · Bershka<br>Maps: <em>Polygone Riviera, Cagnes-sur-Mer</em></div>
+    </div>
+  </div>
+  <div class="folio folio-c">6</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S7 — PÄIVÄ II HERO (Grande Corniche)
+     ═══════════════════════════════════════════ -->
+<div class="page page--dark">
+  <img class="hero-full" src="images/s7-grande-corniche.jpg" alt="Grande Corniche" style="object-position: 50% 50%;">
+  <div class="hero-text-bottom">
+    <div class="eyebrow" style="color: rgba(255,255,255,0.7); margin-bottom: 6px;">— jeudi · jour II —</div>
+    <div class="t-section" style="color: white; font-size: 38pt;">La haute route</div>
+    <div style="font-family: var(--font-body); font-size: 9pt; font-weight: 300; font-variation-settings: 'opsz' 11; color: rgba(255,255,255,0.85); margin-top: 8px; max-width: 32em;">Hitchcockin tie Monacoon, Grace Kellyn viimeinen matka, lounas viidellätoista eurolla ruhtinaskunnan markkinahallissa ja iltapäivä Sanremon vanhakaupungissa.</div>
+  </div>
+  <div class="folio folio-r" style="color: rgba(255,255,255,0.4);">7</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S8 — GRANDE CORNICHE + GRACE KELLY — uniikki layout
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div style="padding: 22mm 20mm 18mm; height: 100%; display: flex; flex-direction: column;">
+
+    <!-- Iso pull quote ylhäällä — herättää huomion -->
+    <div style="font-family: var(--font-display); font-size: 22pt; font-weight: 500; font-style: italic; color: var(--rouge); line-height: 1.25; padding-bottom: 14px; border-bottom: 1.5px solid var(--rouge); margin-bottom: 18px;">
+      "Hän ajoi sitä tietä kuin se olisi hänen.<br>Kolme vuotta myöhemmin se oli."
+    </div>
+
+    <!-- Kaksi palstaa: teksti vasemmalla, Grace Kelly oikealla -->
+    <div style="display: flex; gap: 16px; flex: 1;">
+
+      <!-- Vasen: teksti -->
+      <div style="flex: 3; display: flex; flex-direction: column;">
+        <div class="body" style="line-height: 1.85; font-size: 9pt;">
+          <p class="drop-cap" style="margin-bottom: 1.1em;">Grande Corniche lähtee Nizzasta D2564-tienä ja alkaa nousta välittömästi. Se on korkein kolmesta Corniche-tiestä, paikoitellen jopa viidensadan metrin korkeudessa merenpinnasta. Napoleonin rakennuttama tie seuraa roomalaista Via Julia Augustaa. Matkaa on noin 25 kilometriä, ja jokainen mutka ansaitsee oman kuvansa.</p>
+          <p style="margin-bottom: 1.1em;">Tällä tiellä Hitchcock kuvasi To Catch a Thief -elokuvan kuuluisimman kohtauksen. Grace Kelly painaa kaasua hiusneulamutkaan ja Cary Grant tarttuu kojelautaan. Kolme vuotta myöhemmin Kelly meni naimisiin ruhtinas Rainierin kanssa ja muutti Monacoon. Kahdeksantoista vuotta myöhemmin, syyskuun kolmastoista 1982, hän ajoi tytärensä Stéphanien kanssa D37-tietä La Turbiesta Monacoon. Auto suistui mutkassa. Kelly kuoli seuraavana päivänä.</p>
+          <p style="margin-bottom: 1.1em;">Kolaripaikka on D37-tien varrella, pieni muistomerkki mutkan kohdalla. Pysähtykää.</p>
+          <p>Ennen Monacoa pysähtykää La Turbie'ssa. Roomalaisten Trophée d'Auguste, torni vuodelta 6 eaa., ja näkymä jolla Monaco näyttää alhaalla mallirakennelmalta.</p>
+        </div>
+
+        <!-- Princess Grace kuva keskitetysti -->
+        <div style="flex: 1; display: flex; align-items: center; justify-content: center; margin-top: 6mm;">
+          <div style="width: 55%; box-shadow: 0 3px 14px rgba(0,0,0,0.10);">
+            <img src="images/s8-princess-grace.avif" alt="Prinsessa Grace" style="width: 100%; display: block;">
+            <div style="font-family: var(--font-display); font-size: 7pt; font-style: italic; color: #999; padding: 4px 0 2px;">Prinsessa Grace · Monaco, 1956</div>
+          </div>
+        </div>
+
+        <div class="callout" style="max-width: 28em; margin-top: 8mm;">
+          <div class="callout-title">Èze — jos on aikaa</div>
+          <div class="callout-body">Pieni kylä keskimmäisellä cornichella, kaktuspuutarha huipulla. Puolen tunnin ylimääräinen kierto joka kannattaa.<br>Maps: <em>Èze Village</em></div>
+        </div>
+      </div>
+
+      <!-- Oikea: Grace Kelly -kuva isona + kronologia -->
+      <div style="flex: 2; display: flex; flex-direction: column; gap: 12px; padding-top: 8mm;">
+        <div style="flex: 1; overflow: hidden;">
+          <img src="images/s8-grace-kelly.jpg" alt="Grace Kelly" style="width: 100%; height: 100%; object-fit: cover; object-position: 70% 20%; filter: grayscale(0.1);">
+        </div>
+        <div style="background: var(--sable); padding: 12px 14px;">
+          <div class="eyebrow" style="margin-bottom: 8px; font-size: 6pt;">Grace Kelly · 1929–1982</div>
+          <div style="font-family: var(--font-body); font-size: 7pt; font-variation-settings: 'opsz' 9; line-height: 1.85; color: var(--ink);">
+            <strong style="color: var(--rouge);">1951</strong> — Ensimmäinen elokuva, Fourteen Hours<br>
+            <strong style="color: var(--rouge);">1954</strong> — Oscar, The Country Girl. Hitchcock kuvaa To Catch a Thief Grande Cornichella<br>
+            <strong style="color: var(--rouge);">1955</strong> — Kelly tapaa ruhtinas Rainier III:n Cannesin festivaaleilla<br>
+            <strong style="color: var(--rouge);">1956</strong> — Häät Monacossa. Grace Kellystä tulee Prinsessa Grace. Jättää Hollywoodin 26-vuotiaana — kuusi vuotta, yksitoista elokuvaa, yksi Oscar<br>
+            <strong style="color: var(--rouge);">1982</strong> — Kuolee auto-onnettomuudessa D37-tiellä La Turbien ja Monacon välillä. Tytär Stéphanie selviää.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="folio folio-r">8</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S9 — MONACO HERO
+     ═══════════════════════════════════════════ -->
+<div class="page page--dark">
+  <img class="hero-full" src="images/s9-casino-monte-carlo.jpg" alt="Casino de Monte-Carlo" style="object-position: 50% 30%;">
+  <div style="position: absolute; bottom: 8mm; left: 20mm; z-index: 3;">
+    <div class="caption">Casino de Monte-Carlo — Monaco</div>
+  </div>
+  <div class="folio folio-r" style="color: rgba(255,255,255,0.4);">9</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S10 — MONTE CARLO & CONDAMINE — leikkisä layout
+     ═══════════════════════════════════════════ -->
+<div class="page" style="overflow: hidden;">
+  <!-- Satamakuva iso header -->
+  <div style="width: 100%; height: 36%; overflow: hidden; position: relative;">
+    <img src="images/s10-monaco-harbor.jpg" alt="Port Hercule, Monaco" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;">
+    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 16mm 20mm 10mm; background: linear-gradient(transparent 0%, rgba(0,0,0,0.65) 100%);">
+      <div class="eyebrow" style="color: rgba(255,255,255,0.7); margin-bottom: 4px;">— jeudi · le déjeuner —</div>
+      <div style="font-family: var(--font-display); font-size: 32pt; font-weight: 900; color: white; line-height: 1.05;">Monte Carlo</div>
+      <div style="font-family: var(--font-display); font-size: 17pt; font-style: italic; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 2px;">&amp; la Condamine</div>
+    </div>
+    <div style="position: absolute; bottom: 6px; right: 20mm; font-family: var(--font-sans); font-size: 5.5pt; color: rgba(255,255,255,0.45);">Port Hercule — Monaco</div>
+  </div>
+
+  <!-- Sisältö — teksti vasemmalla, Casino-kuva kelluva oikealla -->
+  <div style="padding: 10mm 20mm 0; position: relative;">
+
+    <!-- Casino-kuva kelluu oikeassa reunassa, hieman ylöspäin "nousee" header-alueen päälle -->
+    <div style="float: right; width: 42%; margin: -18mm 0 10px 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.12);">
+      <img src="images/s10-monte-casino.jpg" alt="Casino de Monte-Carlo" style="width: 100%; display: block; max-height: 200px; object-fit: cover; object-position: 50% 35%;">
+      <div style="font-family: var(--font-display); font-size: 7pt; font-style: italic; color: #999; padding: 5px 0 2px;">Casino de Monte-Carlo · Charles Garnier, 1879</div>
+    </div>
+
+    <div class="body" style="line-height: 1.75; font-size: 9pt;">
+      <p class="drop-cap">Monaco on kallion päälle rakennettu kahden neliökilometrin valtio ja maailman toiseksi pienin maa. Ruhtinas Charles III perusti kasinon vuonna 1863 pelastaakseen ruhtinaskunnan konkurssilta — ja samalla loi veroparatiisin joka houkuttelee yhä. Täällä ei makseta tuloveroa, ja se näkyy: jahdit Port Herculessa ovat isompia kuin talot joissa useimmat ihmiset asuvat.</p>
+      <p>Casino de Monte-Carlon Belle Époque -fasadin suunnitteli Charles Garnier, sama arkkitehti joka teki Pariisin oopperatalon. Aukio kannattaa kävellä. Port Herculen reunaa samoin — jahtien katsominen on ilmaista viihdettä.</p>
+      <p>Lounas on Marché de la Condaminessa, Place d'Armes. Halli vuodelta 1880, kaksikymmentä myyjää ja viisi lounaspaikkaa. Tilatkaa barbagiuan — Monacon kansallisruoka, paistettu pasteija lehtimangoldilla ja ricotalla. Pestoravioli Maison des Pâtes -tiskiltä joka on toimittanut pastaa ruhtinasperheen keittiöön vuodesta 1977. Lounas yhteensä viisitoista euroa henkilöltä, ja Monacossa se hinta on osa tarinaa.</p>
+    </div>
+  </div>
+
+  <!-- Condamine-kuva alhaalla vasemmalla, offset -->
+  <div style="position: absolute; bottom: 14mm; left: 20mm; width: 48%; box-shadow: 0 3px 16px rgba(0,0,0,0.10);">
+    <img src="images/s10-condamine-new.webp" alt="Marché de la Condamine" style="width: 100%; display: block;">
+    <div style="font-family: var(--font-display); font-size: 7pt; font-style: italic; color: #999; padding: 5px 0 2px;">Marché de la Condamine · Place d'Armes, vuodesta 1880</div>
+  </div>
+
+  <div class="folio folio-r">10</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S11 — MENTON · La ville des citrons — värikäs, leikkisä
+     ═══════════════════════════════════════════ -->
+<div class="page" style="overflow: hidden; background: #faf5e0 !important;">
+
+  <!-- Ylhäällä: sitruunalähikuva full bleed kaistaleena — värikäs avaus -->
+  <div style="width: 100%; height: 28%; overflow: hidden; position: relative;">
+    <img src="images/menton2.webp" alt="Mentonin sitruunat" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;">
+    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 14mm 20mm 8mm; background: linear-gradient(transparent 0%, rgba(0,0,0,0.50) 100%);">
+      <div class="eyebrow" style="color: rgba(255,255,255,0.7); margin-bottom: 3px;">— jeudi · en passant —</div>
+      <div style="font-family: var(--font-display); font-size: 30pt; font-weight: 900; color: white; line-height: 1.05;">Menton</div>
+      <div style="font-family: var(--font-display); font-size: 15pt; font-style: italic; color: rgba(255,255,255,0.85);">La ville des citrons</div>
+    </div>
+  </div>
+
+  <!-- Sisältö -->
+  <div style="padding: 10mm 20mm 12mm; display: flex; flex-direction: column; flex: 1;">
+
+    <!-- Teksti + kuvat vierekkäin -->
+    <div style="display: flex; gap: 14px; flex: 1;">
+
+      <!-- Vasen: teksti -->
+      <div style="flex: 3; display: flex; flex-direction: column;">
+        <div class="body" style="line-height: 1.75; font-size: 9pt;">
+          <p class="drop-cap">Italian raja Mentonissa on niin huomaamaton että sen ajaa helposti ohi. Menton on viimeinen ranskalainen kaupunki ennen Italiaa — ja Ranskan lämpimin. Mikroilmasto jota Alpit suojaavat pohjoistuulilta, ja jossa sitruunat ja appelsiinit kasvavat kuin Sisiliassa.</p>
+          <p>Mentonin sitruunahistoria alkaa 1400-luvulta. Genovan tasavalta toi ensimmäiset puut, ja 1800-luvulla kaupunki tuotti miljoonia sitrushedelmiä vuodessa. Nykyään perintö näkyy kaikkialla: sitruunoita myydään markkinoilla, niitä käytetään hilloissa, likööreissä ja parfyymeissa, ja joka helmikuu koko kaupunki muuttuu Fête du Citron -sitruunafestivaalin näyttämöksi: jättimäisiä veistoksia rakennetaan sadoistatuhansista sitruunoista ja appelsiineista, paraatit kulkevat kaupungin halki ja koko Menton tuoksuu sitrukselle.</p>
+          <p>Marché Couvert kaupungin sydämessä on hyvä paikka pysähtyä hetkeksi. Sieltä saa tuoreinta sitruunamehua mitä olette koskaan maistaneet.</p>
+        </div>
+      </div>
+
+      <!-- Oikea: vintage-juliste iso -->
+      <div style="flex: 2; overflow: hidden; transform: rotate(1.5deg); box-shadow: 0 5px 22px rgba(0,0,0,0.15); margin-top: -4px;">
+        <img src="images/menton4.jpg" alt="Menton Azur et Or" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%;">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Alaosa: kaksi kuvaa + teksti -->
+  <div style="display: flex; gap: 0; height: 28%;">
+    <!-- Sitruuna still life -->
+    <div style="flex: 3; overflow: hidden;">
+      <img src="images/menton5.jpg" alt="Citrons de Menton" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%;">
+    </div>
+    <!-- Keskellä: pieni teksti sable-taustalla -->
+    <div style="flex: 2; background: var(--sable); display: flex; flex-direction: column; justify-content: center; padding: 12px 16px;">
+      <div style="font-family: var(--font-display); font-size: 11pt; font-style: italic; color: var(--rouge); line-height: 1.35; margin-bottom: 6px;">Citron de Menton</div>
+      <div style="font-family: var(--font-body); font-size: 7pt; font-variation-settings: 'opsz' 9; line-height: 1.6; color: #888;">Makeampi ja vähemmän hapan kuin tavalliset sitruunat. Kuori on niin mieto että sitä voi syödä sellaisenaan.</div>
+    </div>
+    <!-- Festivaaliveistos -->
+    <div style="flex: 2; overflow: hidden;">
+      <img src="images/menton6.webp" alt="Fête du Citron" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;">
+    </div>
+  </div>
+  <div class="folio folio-c" style="color: #b0a070;">11</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S12 — SANREMO HERO (La Pigna)
+     ═══════════════════════════════════════════ -->
+<div class="page page--dark">
+  <img class="hero-full" src="images/s11-sanremo-la-pigna.jpg" alt="La Pigna, Sanremo" style="object-position: 50% 40%;">
+  <div class="hero-text-bottom">
+    <div class="eyebrow" style="color: rgba(255,255,255,0.7); margin-bottom: 6px;">— jeudi · l'après-midi —</div>
+    <div class="t-section" style="color: white; font-size: 36pt;">Sanremo</div>
+    <div style="font-family: var(--font-display); font-size: 18pt; font-style: italic; font-weight: 400; color: rgba(255,255,255,0.85); margin-top: 3px;">La Pigna · Italia</div>
+  </div>
+  <div class="folio folio-r" style="color: rgba(255,255,255,0.4);">12</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S13 — SANREMO TEKSTI — leikkisä layout
+     ═══════════════════════════════════════════ -->
+<div class="page" style="overflow: hidden;">
+  <div style="padding: 20mm 20mm 14mm; height: 100%; display: flex; flex-direction: column;">
+
+    <!-- Sanremo-teksti, kukat kelluu oikealla -->
+    <div class="body" style="line-height: 2.2; font-size: 10pt;">
+      <!-- Sanremo kukat kelluu oikealla -->
+      <div style="float: right; width: 42%; margin: 0 0 12px 14px; box-shadow: 0 4px 18px rgba(0,0,0,0.10);">
+        <img src="images/s13-sanremoflowers.jpg" alt="Sanremo — kukkien kaupunki" style="width: 100%; display: block;">
+        <div style="font-family: var(--font-display); font-size: 7pt; font-style: italic; color: #999; padding: 4px 0 2px;">Sanremo · La città dei fiori</div>
+      </div>
+      <p class="drop-cap">Sanremoon on Monacosta 45 minuuttia. Italia alkaa lähes huomaamatta: kyltit vaihtuvat, talojen värit muuttuvat lämpimämmiksi ja tien varteen ilmestyy mainoksia gelaterioista. Sanremo on rosoisempi kuin ranskalaiset naapurinsa, ja juuri siinä on sen viehätys.</p>
+      <p>Se tunnetaan kukkien kaupunkina ja Italian musiikin pääkaupunkina. Festival di Sanremoa on järjestetty vuodesta 1951, ja samalta lavalta ovat aloittaneet Andrea Bocelli, Eros Ramazzotti ja Laura Pausini.</p>
+      <p>Pysäköikää Casino di Sanremon lähelle ja kävelkää La Pignaan, vanhaankaupunkiin joka nousee sokkeloisena mäen rinnettä pitkin. Kapeita kujia, kivikaaria, harmaita seiniä, pyykkejä ikkunoiden välissä ja pieniä aukioita, joilla kahvikupit on jätetty pöytiin kesken keskustelun. Täällä Riviera tuntuu jo enemmän Italialta kuin Ranskalta.</p>
+      <!-- Pesto-mortteli kelluu vasemmalla -->
+      <div style="float: left; width: 38%; margin: 5px 14px 6px 0;">
+        <img src="images/pesto1-landscape.jpg" alt="Pesto morttelissa" style="width: 100%; display: block; box-shadow: 0 3px 12px rgba(0,0,0,0.08);">
+        <div style="font-family: var(--font-display); font-size: 7pt; font-style: italic; color: var(--rouge); padding-top: 3px;">Pesto alla genovese</div>
+      </div>
+      <p>Illallinen syödään Urbicia Vivasissa, pienellä aukiolla La Pignan laidalla. Pöytiä on vain muutama, ilta lämmin ja ympärillä vanhan kaupungin kiviseinät. Ravioli burratalla, trofie-pastaa pestolla ja vihreää kastiketta melkein kaikessa, koska Liguria on peston kotipaikka.</p>
+      <p>Pesto syntyi näillä rannikoilla jo vuosisatoja sitten, kun basilikaa, pinjansiemeniä, valkosipulia, oliiviöljyä ja juustoa alettiin murskata morttelissa yhteen. Genovassa siitä tuli enemmän kuin kastike — osa koko alueen identiteettiä.</p>
+      <p style="clear: left;">Paluu Nizzaan moottoritietä pitkin illan hämärässä, kun vuoret jäävät taakse ja rannikon valot syttyvät yksi kerrallaan.</p>
+    </div>
+
+    <div style="flex: 1;"></div>
+
+    <!-- Tietoisku -->
+    <div style="font-family: var(--font-display); font-size: 13pt; font-style: italic; color: var(--rouge); line-height: 1.3; padding: 8px 0 6px; border-bottom: 1.5px solid var(--rouge); margin: 0 0 10px; max-width: 34em;">Ravintola kannattaa käydä varaamassa paikan päällä jo iltapäivällä.</div>
+
+    <!-- Pasta kokonainen + callout rinnakkain -->
+    <div style="display: flex; gap: 10px;">
+      <div style="flex: 1;">
+        <img src="images/pesto3.jpg" alt="Trofie al pesto" style="width: 100%; display: block; box-shadow: 0 3px 12px rgba(0,0,0,0.08);">
+      </div>
+      <div class="callout" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+        <div class="callout-title">Urbicia Vivas</div>
+        <div class="callout-body">Salita S. Bernardo 19, 18038 Sanremo<br>Ravioli burrata · pesto · €€<br>Kysykää pöytää paikan päällä<br>Maps: <em>Ristorante Urbicia Vivas, Sanremo</em></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="folio folio-r">13</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S14 — CANNES (Avant le festival)
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="img-band">
+    <img src="images/s13-cannes.jpg" alt="Le Suquet, Cannes" style="object-position: 50% 30%;">
+  </div>
+  <div style="padding: 14mm 20mm 18mm;">
+    <div class="eyebrow">— vendredi · le matin —</div>
+    <h2 class="t-section" style="margin: 6px 0 10px;">Avant le festival</h2>
+    <div class="rule-r" style="margin-bottom: 12px;"></div>
+    <div class="body" style="max-width: 34em;">
+      <p>Nizzasta Cannesiin moottoritietä 45 minuuttia — Cannes on välilasku, Corniche d'Or on syy. Mutta Cannes ansaitsee oman hetkensä.</p>
+      <p>Cannesin elokuvajuhlat perustettiin vuonna 1946 vastapainoksi Venetsian festivaalille, jota Mussolini oli käyttänyt propagandavälineenä. Ensimmäinen festivaali piti järjestää jo 1939, mutta sota keskeytti suunnitelmat. Nyt se on maailman arvostetuin elokuvatapahtuma — kaksi viikkoa toukokuussa, jolloin Boulevard de la Croisette muuttuu maailman kuvatuimmaksi kaduksi. Palme d'Or on palkinto jota jokainen ohjaaja haluaa. Te olette täällä kaksitoista päivää ennen: punaisia mattoja pystytetään, työntekijöitä radiopuhelimet kädessä, kameramiehiä jotka eivät vielä tiedä mihin asettua. Kaupunki virittäytyy jonkin sellaisen ympärille mitä se ei vielä ole.</p>
+      <p>Le Suquet, vanhakaupungin mäki Cannesin länsipäässä. Kapeat kujat kiipeävät kohti Notre-Dame d'Espérance -kirkkoa ja niiltä avautuu näkymä yli sataman ja Lérins-saarten. Marché Forville on aamu-markkinat joilla paikalliset kokit ostavat päivän raaka-aineet — kiertäkää se ennen lounasta. Lounas Aux Bons Enfants'issa, 80 Rue Meynadier: perustettu 1935, käteinen vain, kiinteä menu 41 euroa.</p>
+    </div>
+    <div class="callout" style="margin-top: 12px; max-width: 30em;">
+      <div class="callout-title">Käteinen</div>
+      <div class="callout-body">Aux Bons Enfants ei ota kortteja. Nostakaa Cannesissa käteistä — vähintään 50 € henkilöltä juomineen. Pankkiautomaatti ravintolan vieressä.</div>
+    </div>
+  </div>
+  <div class="folio folio-c">14</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S15 — PÄIVÄ III HERO (Corniche d'Or juliste)
+     ═══════════════════════════════════════════ -->
+<div class="page page--dark">
+  <img class="hero-full" src="images/s15-cote-dazur.webp" alt="La Corniche d'Or — Estérel Côte d'Azur" style="object-position: 50% 20%;">
+  <div style="position: absolute; bottom: 18mm; left: 20mm; right: 20mm; z-index: 3;">
+    <div class="eyebrow" style="color: #161613; margin-bottom: 3px;">— vendredi · jour III —</div>
+    <div style="font-family: var(--font-body); font-size: 9pt; font-variation-settings: 'opsz' 11; color: #161613; line-height: 1.5;">45 kilometriä punaista kalliota merta vasten ja Saint-Tropez ennen kesää.</div>
+  </div>
+  <div class="folio folio-r" style="color: rgba(255,255,255,0.4);">15</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S16 — CORNICHE D'OR + KOLME PYSÄHDYSTÄ
+     ═══════════════════════════════════════════ -->
+<div class="page" style="overflow: hidden;">
+  <!-- Iso kuva — 55% sivusta -->
+  <div style="width: 100%; height: 55%; overflow: hidden; position: relative;">
+    <img src="images/s16-la-corniche.jpg" alt="La Corniche d'Or" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;">
+    <!-- Teksti kuvan päällä — puoliläpinäkyvä ivory-laatikko -->
+    <div style="position: absolute; top: 14mm; left: 16mm; z-index: 3; max-width: 46%; background: rgba(250,246,238,0.88); padding: 12px 16px; box-shadow: 0 2px 14px rgba(0,0,0,0.08);">
+      <div class="body" style="font-size: 9pt; line-height: 1.7; color: var(--ink);">
+        <p class="drop-cap">Cannesin jälkeen alkaa Corniche d'Or. Tie avattiin vuonna 1903, ja se kulkee yhä samanlaisena Théoulesta Saint-Raphaëliin. Rannikko kaartuu punaisten rhyoliittikallioiden ja meren välissä koko matkan ajan aina Saint-Tropeziin asti.</p>
+      </div>
+    </div>
+    <!-- Pull quote kuvan alalaidassa -->
+    <div style="position: absolute; bottom: 8mm; right: 16mm; z-index: 3; max-width: 44%; background: rgba(178,64,42,0.90); padding: 10px 14px;">
+      <div style="font-family: var(--font-display); font-size: 13pt; font-style: italic; color: white; line-height: 1.3; text-align: right;">Kallioiden väri muuttuu päivän aikana punaisesta oranssiin ja illalla lähes ruskeaksi.</div>
+    </div>
+  </div>
+
+  <!-- Kolme pysähdystä — kolme palstaa rinnakkain -->
+  <div style="padding: 8mm 20mm 10mm; height: 45%; display: flex; flex-direction: column;">
+    <div class="eyebrow" style="margin-bottom: 10mm; margin-top: 6mm;">— les trois arrêts · cannes → saint-tropez —</div>
+    <h2 class="t-sub" style="margin: 0 0 10px; font-size: 18pt;">Kolme pysähdystä</h2>
+
+    <div style="display: flex; gap: 14px; flex: 1;">
+      <!-- I -->
+      <div style="flex: 1; border-top: 2px solid var(--bleu); padding-top: 8px;">
+        <div style="font-family: var(--font-display); font-size: 36pt; color: var(--bleu); line-height: 1; margin-bottom: 4px;">I</div>
+        <div style="font-family: var(--font-display); font-size: 11pt; margin-bottom: 4px;">Pointe de l'Esquillon</div>
+        <div style="font-family: var(--font-body); font-size: 7.5pt; font-variation-settings: 'opsz' 9; line-height: 1.6; color: #777;">Théoulen jälkeen, näköalapaikka oikealla. Pysäköinti tien reunassa. Astukaa autosta. Punaiset kalliot ja Cap Roux taustalla.</div>
+        <div class="addr-maps" style="margin-top: 4px;">Maps: Pointe de l'Esquillon</div>
+      </div>
+      <!-- II -->
+      <div style="flex: 1; border-top: 2px solid var(--bleu); padding-top: 8px;">
+        <div style="font-family: var(--font-display); font-size: 36pt; color: var(--bleu); line-height: 1; margin-bottom: 4px;">II</div>
+        <div style="font-family: var(--font-display); font-size: 11pt; margin-bottom: 4px;">Cap du Dramont &amp; Île d'Or</div>
+        <div style="font-family: var(--font-body); font-size: 7.5pt; font-variation-settings: 'opsz' 9; line-height: 1.6; color: #777;">Agayn jälkeen. Pieni saari merellä ja vanha torni — sanotaan että Hergé sai siitä idean Tintin Mustan saaren torniin.</div>
+        <div class="addr-maps" style="margin-top: 4px;">Maps: Plage du Débarquement</div>
+      </div>
+      <!-- III -->
+      <div style="flex: 1; border-top: 2px solid var(--bleu); padding-top: 8px;">
+        <div style="font-family: var(--font-display); font-size: 36pt; color: var(--bleu); line-height: 1; margin-bottom: 4px;">III</div>
+        <div style="font-family: var(--font-display); font-size: 11pt; margin-bottom: 4px;">Calanque d'Anthéor</div>
+        <div style="font-family: var(--font-body); font-size: 7.5pt; font-variation-settings: 'opsz' 9; line-height: 1.6; color: #777;">Pieni piilolahti rautatiesillan alla. Helppo missata. Ajakaa hitaasti Anthéorin halki ja katsokaa oikealle juuri sillan jälkeen.</div>
+        <div class="addr-maps" style="margin-top: 4px;">Maps: Calanque d'Anthéor</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 8px;">
+      <div class="callout-title">Théoule-sur-Mer</div>
+      <div class="callout-body">Viimeinen huoltoasema ennen Esterelia. Ensimmäinen punaisen hiekan ranta. Tankatkaa täällä. Maps: <em>Théoule-sur-Mer</em></div>
+    </div>
+  </div>
+  <div class="folio folio-c">16</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S17 — SAINT-TROPEZ (Avant l'été)
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div class="img-band">
+    <img src="images/s17-saint-tropez.jpg" alt="Saint-Tropez" style="object-position: 50% 35%;">
+  </div>
+  <div style="padding: 14mm 20mm 14mm; position: relative;">
+    <!-- Bardot-kuvat oikeassa reunassa koko sivun korkeudelta -->
+    <div style="position: absolute; right: 20mm; top: 14mm; width: 28%; display: flex; flex-direction: column; gap: 8px;">
+      <div style="box-shadow: 0 3px 12px rgba(0,0,0,0.08);">
+        <img src="images/s17-bardot1.jpg" alt="Brigitte Bardot" style="width: 100%; display: block;">
+      </div>
+      <div style="box-shadow: 0 3px 12px rgba(0,0,0,0.08); overflow: hidden; max-height: 240px;">
+        <img src="images/s17-bardot2.jpg" alt="Brigitte Bardot" style="width: 100%; display: block; object-fit: cover; object-position: 50% 30%;">
+      </div>
+      <div style="font-family: var(--font-display); font-size: 7pt; font-style: italic; color: #999;">Brigitte Bardot · Saint-Tropez</div>
+    </div>
+    <div class="eyebrow">— vendredi · saint-tropez —</div>
+    <h2 class="t-section" style="margin: 6px 0 12px;">Avant l'été</h2>
+    <div class="rule-r" style="margin-bottom: 16px;"></div>
+    <div class="body" style="max-width: 55%; line-height: 1.6; font-size: 8.5pt;">
+      <p class="drop-cap" style="margin-bottom: 1.1em;">Sataman reunaa pitkin kävellään kohti Citadellea, jonka muurien takaa avautuu näkymä yli Saint-Tropez'n kattojen, sataman ja meren. Jahdit näyttävät pienemmiltä ylhäältä katsottuna ja vanhakaupunki levittäytyy alhaalla vaaleiden talojen ja kapeiden kujien verkostona.</p>
+      <p style="margin-bottom: 1.1em;">Sitten takaisin alas keskustaan, Place des Licesille ja vanhankaupungin kaduille. Plataanien alla pelataan pétanquea, kahviloiden terassit täyttyvät hitaasti ja Rue Gambetta sekä Rue Allard ovat täynnä pieniä liikkeitä, pellavapaitoja, aurinkolaseja ja kaikkea sellaista, mikä näyttää juuri oikealta Saint-Tropez'n valossa.</p>
+      <p style="margin-bottom: 1.1em;">Brigitte Bardot teki Saint-Tropez'sta 1950- ja 1960-luvuilla paikan, josta koko maailma alkoi haaveilla. Hän asui täällä vuosikymmeniä, ja kaupungissa on yhä jotain samaa huoletonta glamouria kuin hänen vanhoissa valokuvissaan.</p>
+      <p style="margin-bottom: 1.1em;">Sataman ympärillä iltapäivä venyy helposti pidemmäksi kuin oli tarkoitus. Juuri siinä on koko paikan viehätys: Saint-Tropez'ssa ei tunnu siltä, että pitäisi ehtiä nähdä kaikki. Riittää että kävelee hitaasti, pysähtyy välillä lasilliselle ja antaa kaupungin tehdä loput.</p>
+      <p>Illallinen Le Tigrr'issä, Hôtel Ermitage'ssa Citadellen juurella. Terassilta yksi kaupungin parhaista näkymistä satamaan ja merelle. Keittiö on aasialainen — sushia ja japanilais-thai-vaikutteita. Pukukoodi: smart and elegant.</p>
+    </div>
+  </div>
+  <div class="folio folio-c">17</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S18 — LENTEMENT
+     ═══════════════════════════════════════════ -->
+<div class="page" style="overflow: hidden;">
+  <div style="width: 100%; height: 38%; overflow: hidden;">
+    <img src="images/s18-promenade-aamu.jpg" alt="Promenade des Anglais" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;">
+  </div>
+  <div style="padding: 12mm 20mm 0; display: flex; gap: 14px; flex: 1;">
+    <!-- Vasen: teksti -->
+    <div style="flex: 3;">
+      <div class="eyebrow">— samedi · jour IV —</div>
+      <h2 class="t-section" style="margin: 6px 0 10px;">Lentement</h2>
+      <div class="rule-r" style="margin-bottom: 12px;"></div>
+      <div class="body" style="line-height: 2.1; font-size: 10.5pt;">
+        <p class="drop-cap">Lauantai on hidas tarkoituksella. Aamukahvi Café Marchéssa, Cours Saleyan reunassa — pöydissä paikalliset lukevat Nice-Matinia ja kommentoivat sitä ääneen toisilleen. Tuoremehua ja croissant.</p>
+        <p>Sitten kävely. Promenade des Anglais palmujen ja sinisten tuolien välissä, tai Colline du Château — hissillä tai jalan viidessätoista minuutissa — ja ylhäältä avautuu koko Baie des Anges, koko Vieux Nice ja koko Promenade yhdellä silmäyksellä. Viimeinen kuva ennen kotia.</p>
+        <p>Mutta ensin viime hetken ostokset. Vieux Nice'in kapeissa kujissa on kaikkea mitä ette tienneet tarvitsevanne: Provencen saippuoita, laventelinsinistä hunajaa, oliiviöljyä Alziari'lta vuodelta 1868, ja niçoiselaista pissaladière-piirakkaa mukaan lentokoneeseen. Rue Saint-François de Paule on se katu.</p>
+      </div>
+    </div>
+    <!-- Oikea: aamupala-kuva -->
+    <div style="flex: 2; overflow: hidden; margin-top: 8mm;">
+      <img src="images/s18-aamupala.jpg" alt="Aamiainen Nizzassa" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;">
+    </div>
+  </div>
+  <div class="folio folio-c">18</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S19 — ADDRESS BOOK + SOUNDTRACK & NOTES
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div style="padding: 18mm 14mm 14mm; height: 100%; display: flex; flex-direction: column;">
+
+    <!-- Address Book -->
+    <div class="eyebrow" style="margin-bottom: 10mm;">— le carnet de voyage —</div>
+    <h2 class="t-section" style="margin-bottom: 10px; font-size: 22pt;">Address Book</h2>
+
+    <div style="column-count: 2; column-gap: 14px; font-size: 7pt; margin-bottom: 10px;">
+      <div style="break-inside: avoid; margin-bottom: 8px;">
+        <div class="eyebrow" style="font-size: 5.5pt; margin-bottom: 4px;">Mercredi · Nizza &amp; Cagnes</div>
+        <div class="addr-entry"><div class="addr-name">La Merenda</div><div class="addr-detail">4 Rue Raoul Bosio, 06300 Nice · Ei puhelinta · Cash only · €€</div></div>
+        <div class="addr-entry"><div class="addr-name">Le Bistrot d'Antoine</div><div class="addr-detail">27 Rue de la Préfecture, 06300 Nice · +33 4 93 85 29 57 · €€</div></div>
+        <div class="addr-entry"><div class="addr-name">Polygone Riviera</div><div class="addr-detail">117 Av. des Alpes, 06800 Cagnes-sur-Mer · Juna ~14 min · Ma–la 10–20</div></div>
+      </div>
+      <div style="break-inside: avoid; margin-bottom: 8px;">
+        <div class="eyebrow" style="font-size: 5.5pt; margin-bottom: 4px;">Jeudi · Monaco &amp; Sanremo</div>
+        <div class="addr-entry"><div class="addr-name">Marché de la Condamine</div><div class="addr-detail">Place d'Armes, 98000 Monaco · Päivittäin 7–15 · €</div></div>
+        <div class="addr-entry"><div class="addr-name">Casino de Monte-Carlo</div><div class="addr-detail">Place du Casino, 98000 Monaco · Alk. 18 €</div></div>
+        <div class="addr-entry"><div class="addr-name">Trophée d'Auguste</div><div class="addr-detail">06320 La Turbie</div></div>
+        <div class="addr-entry"><div class="addr-name">Urbicia Vivas</div><div class="addr-detail">Salita S. Bernardo 19, 18038 Sanremo · €€</div></div>
+      </div>
+      <div style="break-inside: avoid; margin-bottom: 8px;">
+        <div class="eyebrow" style="font-size: 5.5pt; margin-bottom: 4px;">Vendredi · Cannes &amp; Saint-Tropez</div>
+        <div class="addr-entry"><div class="addr-name">Aux Bons Enfants</div><div class="addr-detail">80 Rue Meynadier, 06400 Cannes · Cash only · 1935 · Menu 41 € · €€</div></div>
+        <div class="addr-entry"><div class="addr-name">Le Tigrr</div><div class="addr-detail">14 Av. Paul Signac, Saint-Tropez · Hôtel Ermitage · €€€</div></div>
+        <div class="addr-entry"><div class="addr-name">Rondini</div><div class="addr-detail">16 Rue Georges Clemenceau, Saint-Tropez · Sandaalit vuodesta 1927</div></div>
+      </div>
+      <div style="break-inside: avoid;">
+        <div class="eyebrow" style="font-size: 5.5pt; margin-bottom: 4px;">Samedi · Nizza</div>
+        <div class="addr-entry"><div class="addr-name">Café Marché</div><div class="addr-detail">Cours Saleya, Vieux Nice</div></div>
+        <div class="addr-entry"><div class="addr-name">Colline du Château</div><div class="addr-detail">Hissi (ilmainen) tai portaat · 8.30–20.00</div></div>
+      </div>
+    </div>
+
+    <div class="rule" style="margin: 6px 0;"></div>
+
+    <!-- Soundtrack + Notes side by side -->
+    <div style="display: flex; gap: 14mm; flex: 1; margin-top: 14mm;">
+      <div style="flex: 1;">
+        <div class="eyebrow" style="margin-bottom: 10mm;">— la bande originale —</div>
+        <div class="t-sub" style="font-size: 14pt; margin-bottom: 10px;">Soundtrack</div>
+        <div style="margin-bottom: 10px;">
+          <div class="track-day-title">— mercredi · l'arrivée —</div>
+          <div class="track-item">Françoise Hardy · Tous les garçons et les filles</div>
+          <div class="track-item">Charlotte Gainsbourg · Heaven Can Wait</div>
+          <div class="track-item">Serge Gainsbourg · La Décadanse</div>
+        </div>
+        <div style="margin-bottom: 10px;">
+          <div class="track-day-title">— jeudi · grande corniche —</div>
+          <div class="track-item">Paolo Conte · Via con me</div>
+          <div class="track-item">Mina · Tintarella di luna</div>
+          <div class="track-item">Ennio Morricone · Chi Mai</div>
+          <div class="track-item">Dalida · Paroles paroles</div>
+        </div>
+        <div style="margin-bottom: 10px;">
+          <div class="track-day-title">— vendredi · corniche d'or —</div>
+          <div class="track-item">Air · La femme d'argent</div>
+          <div class="track-item">Phoenix · Lisztomania</div>
+          <div class="track-item">Stereolab · French Disko</div>
+          <div class="track-item">Khruangbin · Maria También</div>
+        </div>
+        <div>
+          <div class="track-day-title">— samedi · le départ —</div>
+          <div class="track-item">Yann Tiersen · La Valse d'Amélie</div>
+          <div class="track-item">Françoise Hardy · Le temps de l'amour</div>
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column;">
+        <div class="eyebrow" style="margin-bottom: 10mm;">— les petites notes —</div>
+        <div class="t-sub" style="font-size: 14pt; margin-bottom: 10px;">Notes</div>
+        <div class="note-item"><span style="color: var(--rouge); font-weight: 600;">—</span> Käteinen mukaan. La Merenda ja Aux Bons Enfants eivät ota korttia.</div>
+        <div class="note-item"><span style="color: var(--rouge); font-weight: 600;">—</span> Pukukoodi Le Tigrr'issä: smart and elegant. Ei rantavaatteita.</div>
+        <div class="note-item"><span style="color: var(--rouge); font-weight: 600;">—</span> Tankatkaa Cannesissa ennen Esterelia. Théoulen jälkeen ei huoltoasemaa.</div>
+        <div class="note-item"><span style="color: var(--rouge); font-weight: 600;">—</span> Festivaalit alkavat kahdentoista päivän päästä. Punaisia mattoja pystytetään Croisettella.</div>
+        <div class="note-item"><span style="color: var(--rouge); font-weight: 600;">—</span> Italian raja: passi mukaan varmuuden vuoksi.</div>
+        <div class="note-item"><span style="color: var(--rouge); font-weight: 600;">—</span> Le Tigrr'in terassipöydät ovat rajalliset. Soittakaa etukäteen.</div>
+        <!-- QR code -->
+        <div style="margin-top: auto; margin-bottom: 4mm; display: flex; align-items: center; gap: 8px;">
+          <img src="images/qr.svg" alt="Spotify QR" style="width: 55px; height: 55px;">
+          <div style="font-family: var(--font-sans); font-size: 6pt; color: #aaa; letter-spacing: 0.04em; line-height: 1.4;">Scan for playlist<br><br><span style="font-family: var(--font-display); font-style: italic; font-size: 7pt; color: var(--rouge);">KATTO AUKI · Côte d'Azur</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="folio folio-c">19</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     S20 — STILL GOING
+     ═══════════════════════════════════════════ -->
+<div class="page">
+  <div style="height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18mm 24mm 24mm;">
+    <div style="font-family: var(--font-display); font-size: 28pt; font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 36; color: var(--rouge); line-height: 1.2; margin-bottom: 20mm;">Les amis sont la famille<br>que l'on choisit</div>
+    <div class="eyebrow">— et toujours —</div>
+    <h2 class="t-section" style="margin: 10px 0 6px;">How it begun.</h2>
+    <div class="photo-frame" style="max-width: 145mm;">
+      <img src="images/s20-friends.jpg" alt="Nina, Nita & Esko" style="width: 140mm;">
+    </div>
+    <div style="font-family: var(--font-display); font-size: 16pt; font-style: italic; color: var(--rouge); margin-top: 16px;">Still going strong.</div>
+    <div style="font-family: var(--font-sans); font-size: 9pt; font-weight: 300; color: var(--ink); letter-spacing: 0.05em; margin-top: 8px;">
+      Nina, Nita &amp; Esko · Côte d'Azur · Mai 2026
+    </div>
+    <div style="position: absolute; bottom: 14mm; font-family: var(--font-sans); font-size: 7pt; letter-spacing: 0.4em; color: var(--line);">— FIN —</div>
+  </div>
+</div>
+
+</body>
+</html>

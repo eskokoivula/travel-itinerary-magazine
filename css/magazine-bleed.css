@@ -1,0 +1,489 @@
+/* ═══════════════════════════════════════════════════════════
+   KATTO AUKI — Magazine Design System
+   Condé Nast -tason editorial taitto
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 1. Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600&display=swap');
+
+/* ── 2. Custom Properties ── */
+:root {
+  /* Palette */
+  --ivory:  #FAF6EE;
+  --ink:    #161613;
+  --rouge:  #B2402A;
+  --bleu:   #1E3A5C;
+  --sable:  #ECE3CD;
+  --line:   #C9BFA6;
+
+  /* Page geometry */
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --margin-top: 24mm;
+  --margin-bottom: 26mm;
+  --margin-outside: 20mm;
+  --margin-inside: 15mm;
+  --col-gap: 4mm;
+  --baseline: 6pt;
+
+  /* Font stacks */
+  --font-display: 'Bodoni Moda', serif;
+  --font-body:    'Fraunces', serif;
+  --font-sans:    'Manrope', sans-serif;
+}
+
+/* ── 3. Reset + @page ── */
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── 4. Body ── */
+body {
+  font-family: var(--font-body);
+  font-size: 10pt;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 12;
+  line-height: 1.55;
+  color: var(--ink);
+  background: #d5d2cb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+/* ── 5. Page Container ── */
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--ivory);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  margin: 0 auto 12px;
+}
+
+/* ── 6. 12-Column Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--col-gap);
+  padding: var(--margin-top) var(--margin-outside) var(--margin-bottom) var(--margin-inside);
+  height: 100%;
+}
+
+/* Recto (right page) — wider margin on right */
+.grid--recto {
+  padding-left: var(--margin-inside);
+  padding-right: var(--margin-outside);
+}
+
+/* Verso (left page) — wider margin on left */
+.grid--verso {
+  padding-left: var(--margin-outside);
+  padding-right: var(--margin-inside);
+}
+
+/* Column spans */
+.col-1  { grid-column: span 1; }
+.col-2  { grid-column: span 2; }
+.col-3  { grid-column: span 3; }
+.col-4  { grid-column: span 4; }
+.col-5  { grid-column: span 5; }
+.col-6  { grid-column: span 6; }
+.col-7  { grid-column: span 7; }
+.col-8  { grid-column: span 8; }
+.col-9  { grid-column: span 9; }
+.col-10 { grid-column: span 10; }
+.col-11 { grid-column: span 11; }
+.col-12 { grid-column: span 12; }
+
+/* Column starts */
+.col-start-1  { grid-column-start: 1; }
+.col-start-2  { grid-column-start: 2; }
+.col-start-3  { grid-column-start: 3; }
+.col-start-4  { grid-column-start: 4; }
+.col-start-5  { grid-column-start: 5; }
+.col-start-6  { grid-column-start: 6; }
+.col-start-7  { grid-column-start: 7; }
+.col-start-8  { grid-column-start: 8; }
+.col-start-9  { grid-column-start: 9; }
+.col-start-10 { grid-column-start: 10; }
+.col-start-11 { grid-column-start: 11; }
+.col-start-12 { grid-column-start: 12; }
+
+/* Semantic column patterns */
+.col-full    { grid-column: 1 / -1; }
+.col-main    { grid-column: 1 / 9; }
+.col-side    { grid-column: 9 / -1; }
+.col-wide    { grid-column: 1 / 11; }
+.col-narrow  { grid-column: 2 / 10; }
+.col-center  { grid-column: 3 / 11; }
+
+/* ── 7. Baseline Grid (debug) ── */
+.page--baseline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent calc(6pt - 1px),
+    rgba(178, 64, 42, 0.08) calc(6pt - 1px),
+    rgba(178, 64, 42, 0.08) 6pt
+  );
+  background-size: 100% 6pt;
+  background-position: 0 var(--margin-top);
+}
+
+/* ── 8. Typography ── */
+
+/* Hero / masthead display */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: 96pt;
+  font-weight: 900;
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: 0.06em;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+/* Section headings */
+.t-section {
+  font-family: var(--font-display);
+  font-size: 34pt;
+  font-weight: 900;
+  font-variation-settings: 'opsz' 48;
+  line-height: 1.05;
+}
+
+/* Subheadings */
+.t-sub {
+  font-family: var(--font-display);
+  font-size: 22pt;
+  font-weight: 500;
+  font-style: italic;
+  font-variation-settings: 'opsz' 24;
+  line-height: 1.15;
+}
+
+/* Eyebrow labels */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--rouge);
+}
+
+/* Deck / standfirst */
+.deck {
+  font-family: var(--font-body);
+  font-size: 12pt;
+  font-weight: 300;
+  font-variation-settings: 'opsz' 14;
+  line-height: 1.55;
+  color: #444;
+}
+
+/* Body text */
+.body {
+  font-family: var(--font-body);
+  font-size: 10pt;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 11;
+  line-height: 1.55;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.body p {
+  margin-bottom: 0.7em;
+}
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Pull quotes */
+.pull-quote {
+  font-family: var(--font-display);
+  font-size: 26pt;
+  font-weight: 500;
+  font-style: italic;
+  font-variation-settings: 'opsz' 28;
+  color: var(--rouge);
+  line-height: 1.25;
+  max-width: 65%;
+  padding: 16px 0 14px;
+  border-bottom: 1.5px solid var(--rouge);
+}
+
+.pull-quote-sm {
+  font-family: var(--font-display);
+  font-size: 18pt;
+  font-weight: 500;
+  font-style: italic;
+  font-variation-settings: 'opsz' 20;
+  color: var(--rouge);
+  line-height: 1.3;
+  padding: 12px 0 10px;
+  border-bottom: 1px solid var(--rouge);
+}
+
+/* Drop caps */
+.drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 52pt;
+  float: left;
+  line-height: 0.72;
+  padding-right: 6px;
+  padding-top: 4px;
+  color: var(--rouge);
+}
+
+/* Folios (page numbers) */
+.folio {
+  position: absolute;
+  bottom: 12mm;
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--line);
+}
+.folio-l { left: 18mm; }
+.folio-r { right: 18mm; }
+.folio-c { left: 50%; transform: translateX(-50%); }
+
+/* Captions */
+.caption {
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.6);
+}
+.caption--dark {
+  color: #888;
+}
+
+/* ── 9. Components ── */
+
+/* Callout boxes */
+.callout {
+  background: var(--sable);
+  padding: 12px 16px;
+  border-left: 2.5px solid var(--rouge);
+}
+.callout-title {
+  font-family: var(--font-sans);
+  font-size: 7pt;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  margin-bottom: 3px;
+}
+.callout-body {
+  font-family: var(--font-body);
+  font-size: 8pt;
+  font-variation-settings: 'opsz' 9;
+  line-height: 1.55;
+  color: #444;
+}
+
+/* Rules */
+.rule   { border-top: 0.5px solid var(--line); }
+.rule-r { border-top: 1.5px solid var(--rouge); width: 36px; }
+
+/* Address book entries */
+.addr-entry {
+  border-bottom: 0.5px solid var(--line);
+  padding: 6px 0;
+}
+.addr-name {
+  font-family: var(--font-display);
+  font-size: 10pt;
+  font-weight: 700;
+}
+.addr-detail {
+  font-family: var(--font-body);
+  font-size: 7pt;
+  font-variation-settings: 'opsz' 9;
+  line-height: 1.5;
+  color: #555;
+}
+.addr-maps {
+  font-size: 6.5pt;
+  color: var(--bleu);
+  font-style: italic;
+}
+
+/* Mile markers */
+.mile {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.mile-num {
+  font-family: var(--font-display);
+  font-size: 32pt;
+  color: var(--bleu);
+  line-height: 1;
+  min-width: 32px;
+}
+.mile-title {
+  font-family: var(--font-display);
+  font-size: 12pt;
+  margin-bottom: 2px;
+}
+.mile-text {
+  font-family: var(--font-body);
+  font-size: 8.5pt;
+  font-variation-settings: 'opsz' 9;
+  line-height: 1.6;
+}
+
+/* Distribution box */
+.dist-box {
+  background: var(--sable);
+  padding: 14px 18px;
+}
+.dist-item {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 0;
+}
+.dist-role {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--rouge);
+}
+
+/* Photo frame (Still Going) */
+.photo-frame {
+  background: white;
+  padding: 10px 10px 24px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+  transform: rotate(-1.2deg);
+  display: inline-block;
+}
+.photo-frame img {
+  width: 100%;
+  filter: sepia(0.45) contrast(1.05) brightness(0.97) saturate(0.85);
+}
+
+/* Soundtrack */
+.track-day-title {
+  font-family: var(--font-sans);
+  font-size: 7pt;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  margin-bottom: 4px;
+}
+.track-item {
+  font-family: var(--font-body);
+  font-size: 8pt;
+  font-variation-settings: 'opsz' 9;
+  font-weight: 300;
+  line-height: 1.8;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+
+/* Notes */
+.note-item {
+  font-family: var(--font-body);
+  font-size: 7.5pt;
+  font-variation-settings: 'opsz' 9;
+  line-height: 1.55;
+  padding: 5px 0;
+  border-bottom: 0.5px solid var(--line);
+}
+
+/* ── 10. Hero / Cover Utilities ── */
+
+/* Full-bleed hero image */
+.hero-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Gradient overlays for text readability */
+.grad-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 42%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.45) 0%,
+    rgba(0,0,0,0.12) 55%,
+    transparent 100%
+  );
+  z-index: 2;
+}
+
+.grad-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 58%;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.68) 0%,
+    rgba(0,0,0,0.35) 35%,
+    rgba(0,0,0,0.08) 65%,
+    transparent 100%
+  );
+  z-index: 2;
+}
+
+/* Hero text overlay (bottom gradient + padding) */
+.hero-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28mm 22mm 24mm;
+  background: linear-gradient(transparent 0%, rgba(0,0,0,0.65) 100%);
+  color: white;
+  z-index: 3;
+}
+
+/* Half-page hero band */
+.hero-band {
+  width: 100%;
+  height: 42%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Content area with margins */
+.content {
+  padding: var(--margin-top) var(--margin-outside) var(--margin-bottom) var(--margin-inside);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 11. Print ── */
+@media print {
+  body { background: white; }
+  .page { margin: 0; box-shadow: none; }
+  .page--baseline { background-image: none; }
+}

@@ -1,0 +1,37 @@
+# OS
+.DS_Store
+
+# Images, fonts, screenshots — not included in repo
+images/
+fonts/
+screenshots/
+
+# All PDFs excluded by default
+*.pdf
+
+# Except the final magazine
+!KATTO-AUKI-FINAL-BLEED-v2.pdf
+
+# Version drafts
+riviera.html
+riviera-v2.html
+RIVIERA-draft.pdf
+
+# Early / intermediate scripts
+generate-pdf.py
+gen-kuvalista.py
+gen-s1.py
+gen-s2.py
+gen-test.py
+gen-print.py
+gen-print-vector.py
+
+# Cover and map iterations
+S1-COVER*
+S2-MAP*
+
+# Misc
+KUVALISTA.docx
+FONT-TEST.*
+font-test.html
+CLAUDE.md
